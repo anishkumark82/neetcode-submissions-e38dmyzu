@@ -1,0 +1,39 @@
+
+
+class Solution {
+private:
+    int _dfs(int i, int j, string& s1, string& s2, vector<vector<int>> &dp)
+    {
+        if(i == s1.size())
+            return 0;
+        if(j == s2.size())
+            return 0;
+        
+        if(dp[i][j] != -1)
+            return dp[i][j];
+
+        int maxLen = 0;
+        if(s1[i] == s2[j])
+            maxLen = 1 + _dfs(i+1, j+1, s1, s2, dp);
+        else
+        {
+            // increase i by 1
+            maxLen = _dfs(i+1, j, s1, s2, dp);
+
+            // increase j by 1
+            maxLen = max(maxLen, _dfs(i, j+1, s1, s2, dp));
+        }
+        dp[i][j] = maxLen;
+        return maxLen;
+    }
+    int lcs(string s1, string s2)
+    {
+        vector<vector<int>> dp(s1.length(), vector<int>(s2.length(), -1));
+        return _dfs(0, 0, s1, s2, dp);
+    }
+public:
+    int longestPalindromeSubseq(string s) {
+        
+        return lcs(s, {s.rbegin(),s.rend()});
+    }
+};
